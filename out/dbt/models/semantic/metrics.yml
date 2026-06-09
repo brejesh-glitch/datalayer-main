@@ -1,0 +1,12 @@
+metrics:
+
+dimensions:
+  - name: service_date
+    entity: maintenance
+    kind: time
+  - name: sale_date
+    entity: sales
+    kind: time
+  - name: is_electric
+    entity: vehicles
+    kind: boolean

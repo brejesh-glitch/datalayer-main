@@ -1,0 +1,799 @@
+[
+  {
+    "attributes": {
+      "semantic_type": "city"
+    },
+    "confidence": 0.6,
+    "created_at": "2026-06-08T07:12:45.852870+00:00",
+    "evidence": [
+      {
+        "detail": "name 'city' suggests city",
+        "source": "name_similarity",
+        "weight": 0.6
+      }
+    ],
+    "pii_class": "low",
+    "sign_off": "pending",
+    "target": "customers.city",
+    "tier": 0,
+    "verification_state": "unverified"
+  },
+  {
+    "attributes": {
+      "semantic_type": "country"
+    },
+    "confidence": 0.6,
+    "created_at": "2026-06-08T07:12:45.852892+00:00",
+    "evidence": [
+      {
+        "detail": "name 'country' suggests country",
+        "source": "name_similarity",
+        "weight": 0.6
+      }
+    ],
+    "pii_class": "none",
+    "sign_off": "pending",
+    "target": "customers.country",
+    "tier": 0,
+    "verification_state": "unverified"
+  },
+  {
+    "attributes": {
+      "semantic_type": "identifier"
+    },
+    "confidence": 0.75,
+    "created_at": "2026-06-08T07:12:45.852637+00:00",
+    "evidence": [
+      {
+        "detail": "primary key",
+        "source": "value_distribution",
+        "weight": 0.75
+      }
+    ],
+    "pii_class": "none",
+    "sign_off": "not_required",
+    "target": "customers.customer_id",
+    "tier": 0,
+    "verification_state": "unverified"
+  },
+  {
+    "attributes": {
+      "semantic_type": "email"
+    },
+    "confidence": 0.9895,
+    "created_at": "2026-06-08T07:12:45.852802+00:00",
+    "evidence": [
+      {
+        "detail": "name 'email' suggests email",
+        "source": "name_similarity",
+        "weight": 0.6
+      },
+      {
+        "detail": "100% of values match email",
+        "source": "pattern_signature",
+        "weight": 0.85
+      }
+    ],
+    "pii_class": "high",
+    "sign_off": "pending",
+    "target": "customers.email",
+    "tier": 0,
+    "verification_state": "auto_confirmed"
+  },
+  {
+    "attributes": {
+      "semantic_type": "free_text"
+    },
+    "confidence": 0.3,
+    "created_at": "2026-06-08T07:12:45.852709+00:00",
+    "evidence": [
+      {
+        "detail": "no name/pattern signal; typed fallback",
+        "source": "value_distribution",
+        "weight": 0.3
+      }
+    ],
+    "pii_class": "unknown",
+    "sign_off": "pending",
+    "target": "customers.first_name",
+    "tier": 0,
+    "verification_state": "unverified"
+  },
+  {
+    "attributes": {
+      "semantic_type": "free_text"
+    },
+    "confidence": 0.3,
+    "created_at": "2026-06-08T07:12:45.852735+00:00",
+    "evidence": [
+      {
+        "detail": "no name/pattern signal; typed fallback",
+        "source": "value_distribution",
+        "weight": 0.3
+      }
+    ],
+    "pii_class": "unknown",
+    "sign_off": "pending",
+    "target": "customers.last_name",
+    "tier": 0,
+    "verification_state": "unverified"
+  },
+  {
+    "attributes": {
+      "semantic_type": "phone"
+    },
+    "confidence": 0.9895,
+    "created_at": "2026-06-08T07:12:45.852844+00:00",
+    "evidence": [
+      {
+        "detail": "name 'phone' suggests phone",
+        "source": "name_similarity",
+        "weight": 0.6
+      },
+      {
+        "detail": "100% of values match phone_us",
+        "source": "pattern_signature",
+        "weight": 0.85
+      }
+    ],
+    "pii_class": "high",
+    "sign_off": "pending",
+    "target": "customers.phone",
+    "tier": 0,
+    "verification_state": "auto_confirmed"
+  },
+  {
+    "attributes": {
+      "semantic_type": "city"
+    },
+    "confidence": 0.6,
+    "created_at": "2026-06-08T07:12:45.852962+00:00",
+    "evidence": [
+      {
+        "detail": "name 'city' suggests city",
+        "source": "name_similarity",
+        "weight": 0.6
+      }
+    ],
+    "pii_class": "low",
+    "sign_off": "pending",
+    "target": "dealerships.city",
+    "tier": 0,
+    "verification_state": "unverified"
+  },
+  {
+    "attributes": {
+      "semantic_type": "country"
+    },
+    "confidence": 0.6,
+    "created_at": "2026-06-08T07:12:45.852983+00:00",
+    "evidence": [
+      {
+        "detail": "name 'country' suggests country",
+        "source": "name_similarity",
+        "weight": 0.6
+      }
+    ],
+    "pii_class": "none",
+    "sign_off": "pending",
+    "target": "dealerships.country",
+    "tier": 0,
+    "verification_state": "unverified"
+  },
+  {
+    "attributes": {
+      "semantic_type": "identifier"
+    },
+    "confidence": 0.75,
+    "created_at": "2026-06-08T07:12:45.852923+00:00",
+    "evidence": [
+      {
+        "detail": "primary key",
+        "source": "value_distribution",
+        "weight": 0.75
+      }
+    ],
+    "pii_class": "none",
+    "sign_off": "not_required",
+    "target": "dealerships.dealer_id",
+    "tier": 0,
+    "verification_state": "unverified"
+  },
+  {
+    "attributes": {
+      "semantic_type": "free_text"
+    },
+    "confidence": 0.3,
+    "created_at": "2026-06-08T07:12:45.852942+00:00",
+    "evidence": [
+      {
+        "detail": "no name/pattern signal; typed fallback",
+        "source": "value_distribution",
+        "weight": 0.3
+      }
+    ],
+    "pii_class": "unknown",
+    "sign_off": "pending",
+    "target": "dealerships.dealer_name",
+    "tier": 0,
+    "verification_state": "unverified"
+  },
+  {
+    "attributes": {
+      "semantic_type": "email"
+    },
+    "confidence": 0.9895,
+    "created_at": "2026-06-08T07:12:45.853048+00:00",
+    "evidence": [
+      {
+        "detail": "name 'email' suggests email",
+        "source": "name_similarity",
+        "weight": 0.6
+      },
+      {
+        "detail": "100% of values match email",
+        "source": "pattern_signature",
+        "weight": 0.85
+      }
+    ],
+    "pii_class": "high",
+    "sign_off": "pending",
+    "target": "dealerships.email",
+    "tier": 0,
+    "verification_state": "auto_confirmed"
+  },
+  {
+    "attributes": {
+      "semantic_type": "phone"
+    },
+    "confidence": 0.9895,
+    "created_at": "2026-06-08T07:12:45.853017+00:00",
+    "evidence": [
+      {
+        "detail": "name 'phone' suggests phone",
+        "source": "name_similarity",
+        "weight": 0.6
+      },
+      {
+        "detail": "100% of values match phone_us",
+        "source": "pattern_signature",
+        "weight": 0.85
+      }
+    ],
+    "pii_class": "high",
+    "sign_off": "pending",
+    "target": "dealerships.phone",
+    "tier": 0,
+    "verification_state": "auto_confirmed"
+  },
+  {
+    "attributes": {
+      "references": "insurance.vehicle_id",
+      "semantic_type": "foreign_key"
+    },
+    "confidence": 0.99,
+    "created_at": "2026-06-09T05:05:04.455444+00:00",
+    "evidence": [
+      {
+        "detail": "100% of insurance.customer_id values \u2286 insurance.vehicle_id (unique)",
+        "source": "inclusion_dependency",
+        "weight": 0.9
+      }
+    ],
+    "pii_class": "none",
+    "sign_off": "not_required",
+    "target": "insurance.customer_id",
+    "tier": 0,
+    "verification_state": "auto_confirmed"
+  },
+  {
+    "attributes": {
+      "semantic_type": "identifier"
+    },
+    "confidence": 0.75,
+    "created_at": "2026-06-09T05:05:04.455418+00:00",
+    "evidence": [
+      {
+        "detail": "primary key",
+        "source": "value_distribution",
+        "weight": 0.75
+      }
+    ],
+    "pii_class": "none",
+    "sign_off": "not_required",
+    "target": "insurance.policy_id",
+    "tier": 0,
+    "verification_state": "unverified"
+  },
+  {
+    "attributes": {
+      "semantic_type": "status_enum"
+    },
+    "confidence": 0.65,
+    "created_at": "2026-06-09T05:05:51.190804+00:00",
+    "evidence": [
+      {
+        "detail": "Column name 'policy_status' clearly indicates an enumeration of policy states.",
+        "source": "llm_rationale",
+        "weight": 0.65
+      }
+    ],
+    "pii_class": "none",
+    "sign_off": "pending",
+    "target": "insurance.policy_status",
+    "tier": 0,
+    "verification_state": "unverified"
+  },
+  {
+    "attributes": {
+      "high_stakes": true,
+      "semantic_type": "currency_amount"
+    },
+    "confidence": 0.65,
+    "created_at": "2026-06-09T05:05:51.190793+00:00",
+    "evidence": [
+      {
+        "detail": "Column name 'premium_amount' and 'double precision' type strongly indicate a financial amount.",
+        "source": "llm_rationale",
+        "weight": 0.65
+      }
+    ],
+    "pii_class": "none",
+    "sign_off": "pending",
+    "target": "insurance.premium_amount",
+    "tier": 0,
+    "verification_state": "unverified"
+  },
+  {
+    "attributes": {
+      "semantic_type": "type_enum"
+    },
+    "confidence": 0.65,
+    "created_at": "2026-06-09T05:05:51.190801+00:00",
+    "evidence": [
+      {
+        "detail": "Column name 'provider_name' and text type suggest a categorical provider name.",
+        "source": "llm_rationale",
+        "weight": 0.65
+      }
+    ],
+    "pii_class": "none",
+    "sign_off": "pending",
+    "target": "insurance.provider_name",
+    "tier": 0,
+    "verification_state": "unverified"
+  },
+  {
+    "attributes": {
+      "semantic_type": "date"
+    },
+    "confidence": 0.9895,
+    "created_at": "2026-06-09T05:05:04.455509+00:00",
+    "evidence": [
+      {
+        "detail": "name 'start_date' suggests date",
+        "source": "name_similarity",
+        "weight": 0.6
+      },
+      {
+        "detail": "100% of values match date_iso",
+        "source": "pattern_signature",
+        "weight": 0.85
+      }
+    ],
+    "pii_class": "none",
+    "sign_off": "not_required",
+    "target": "insurance.start_date",
+    "tier": 0,
+    "verification_state": "auto_confirmed"
+  },
+  {
+    "attributes": {
+      "references": "insurance.customer_id",
+      "semantic_type": "foreign_key"
+    },
+    "confidence": 0.99,
+    "created_at": "2026-06-09T05:05:04.455437+00:00",
+    "evidence": [
+      {
+        "detail": "100% of insurance.vehicle_id values \u2286 insurance.customer_id (unique)",
+        "source": "inclusion_dependency",
+        "weight": 0.9
+      }
+    ],
+    "pii_class": "none",
+    "sign_off": "not_required",
+    "target": "insurance.vehicle_id",
+    "tier": 0,
+    "verification_state": "auto_confirmed"
+  },
+  {
+    "attributes": {
+      "high_stakes": true,
+      "semantic_type": "currency_amount"
+    },
+    "confidence": 0.65,
+    "created_at": "2026-06-09T05:05:51.190810+00:00",
+    "evidence": [
+      {
+        "detail": "Column name 'cost' and 'double precision' type strongly indicate a financial amount.",
+        "source": "llm_rationale",
+        "weight": 0.65
+      }
+    ],
+    "pii_class": "none",
+    "sign_off": "pending",
+    "target": "maintenance.cost",
+    "tier": 0,
+    "verification_state": "unverified"
+  },
+  {
+    "attributes": {
+      "references": "insurance.policy_id",
+      "semantic_type": "foreign_key"
+    },
+    "confidence": 0.99,
+    "created_at": "2026-06-09T05:05:04.455607+00:00",
+    "evidence": [
+      {
+        "detail": "100% of maintenance.dealer_id values \u2286 insurance.policy_id (unique)",
+        "source": "inclusion_dependency",
+        "weight": 0.9
+      }
+    ],
+    "pii_class": "none",
+    "sign_off": "not_required",
+    "target": "maintenance.dealer_id",
+    "tier": 0,
+    "verification_state": "auto_confirmed"
+  },
+  {
+    "attributes": {
+      "semantic_type": "free_text"
+    },
+    "confidence": 0.65,
+    "created_at": "2026-06-09T05:05:51.190807+00:00",
+    "evidence": [
+      {
+        "detail": "Column name 'description' implies free text, though a distinct ratio of 1.0 suggests unique content per entry.",
+        "source": "llm_rationale",
+        "weight": 0.65
+      }
+    ],
+    "pii_class": "none",
+    "sign_off": "pending",
+    "target": "maintenance.description",
+    "tier": 0,
+    "verification_state": "unverified"
+  },
+  {
+    "attributes": {
+      "semantic_type": "identifier"
+    },
+    "confidence": 0.75,
+    "created_at": "2026-06-09T05:05:04.455545+00:00",
+    "evidence": [
+      {
+        "detail": "primary key",
+        "source": "value_distribution",
+        "weight": 0.75
+      }
+    ],
+    "pii_class": "none",
+    "sign_off": "not_required",
+    "target": "maintenance.maintenance_id",
+    "tier": 0,
+    "verification_state": "unverified"
+  },
+  {
+    "attributes": {
+      "semantic_type": "date"
+    },
+    "confidence": 0.9895,
+    "created_at": "2026-06-09T05:05:04.455576+00:00",
+    "evidence": [
+      {
+        "detail": "name 'service_date' suggests date",
+        "source": "name_similarity",
+        "weight": 0.6
+      },
+      {
+        "detail": "100% of values match date_iso",
+        "source": "pattern_signature",
+        "weight": 0.85
+      }
+    ],
+    "pii_class": "none",
+    "sign_off": "not_required",
+    "target": "maintenance.service_date",
+    "tier": 0,
+    "verification_state": "auto_confirmed"
+  },
+  {
+    "attributes": {
+      "references": "vehicles.vin",
+      "semantic_type": "foreign_key"
+    },
+    "confidence": 0.99,
+    "created_at": "2026-06-09T05:05:04.455552+00:00",
+    "evidence": [
+      {
+        "detail": "100% of maintenance.vin values \u2286 vehicles.vin (unique)",
+        "source": "inclusion_dependency",
+        "weight": 0.9
+      }
+    ],
+    "pii_class": "none",
+    "sign_off": "not_required",
+    "target": "maintenance.vin",
+    "tier": 0,
+    "verification_state": "auto_confirmed"
+  },
+  {
+    "attributes": {
+      "references": "customers.customer_id",
+      "semantic_type": "foreign_key"
+    },
+    "confidence": 0.994,
+    "created_at": "2026-06-08T07:12:45.853233+00:00",
+    "evidence": [
+      {
+        "detail": "100% of sales.customer_id values \u2286 customers.customer_id (unique)",
+        "source": "inclusion_dependency",
+        "weight": 0.9
+      },
+      {
+        "detail": "name 'customer_id' references 'customers'",
+        "source": "name_similarity",
+        "weight": 0.4
+      }
+    ],
+    "pii_class": "none",
+    "sign_off": "not_required",
+    "target": "sales.customer_id",
+    "tier": 0,
+    "verification_state": "auto_confirmed"
+  },
+  {
+    "attributes": {
+      "references": "dealerships.dealer_id",
+      "semantic_type": "foreign_key"
+    },
+    "confidence": 0.99,
+    "created_at": "2026-06-08T07:12:45.853242+00:00",
+    "evidence": [
+      {
+        "detail": "100% of sales.dealer_id values \u2286 dealerships.dealer_id (unique)",
+        "source": "inclusion_dependency",
+        "weight": 0.9
+      }
+    ],
+    "pii_class": "none",
+    "sign_off": "not_required",
+    "target": "sales.dealer_id",
+    "tier": 0,
+    "verification_state": "auto_confirmed"
+  },
+  {
+    "attributes": {
+      "semantic_type": "date"
+    },
+    "confidence": 0.9895,
+    "created_at": "2026-06-08T07:12:45.853286+00:00",
+    "evidence": [
+      {
+        "detail": "name 'sale_date' suggests date",
+        "source": "name_similarity",
+        "weight": 0.6
+      },
+      {
+        "detail": "100% of values match date_iso",
+        "source": "pattern_signature",
+        "weight": 0.85
+      }
+    ],
+    "pii_class": "none",
+    "sign_off": "not_required",
+    "target": "sales.sale_date",
+    "tier": 0,
+    "verification_state": "auto_confirmed"
+  },
+  {
+    "attributes": {
+      "semantic_type": "identifier"
+    },
+    "confidence": 0.75,
+    "created_at": "2026-06-08T07:12:45.853218+00:00",
+    "evidence": [
+      {
+        "detail": "primary key",
+        "source": "value_distribution",
+        "weight": 0.75
+      }
+    ],
+    "pii_class": "none",
+    "sign_off": "not_required",
+    "target": "sales.sale_id",
+    "tier": 0,
+    "verification_state": "unverified"
+  },
+  {
+    "attributes": {
+      "high_stakes": true,
+      "semantic_type": "currency_amount"
+    },
+    "confidence": 0.6,
+    "created_at": "2026-06-08T07:12:45.853309+00:00",
+    "evidence": [
+      {
+        "detail": "name 'sale_price' suggests currency_amount",
+        "source": "name_similarity",
+        "weight": 0.6
+      }
+    ],
+    "pii_class": "none",
+    "sign_off": "pending",
+    "target": "sales.sale_price",
+    "tier": 0,
+    "verification_state": "unverified"
+  },
+  {
+    "attributes": {
+      "references": "vehicles.vin",
+      "semantic_type": "foreign_key"
+    },
+    "confidence": 0.99,
+    "created_at": "2026-06-08T07:12:45.853251+00:00",
+    "evidence": [
+      {
+        "detail": "100% of sales.vin values \u2286 vehicles.vin (unique)",
+        "source": "inclusion_dependency",
+        "weight": 0.9
+      }
+    ],
+    "pii_class": "none",
+    "sign_off": "not_required",
+    "target": "sales.vin",
+    "tier": 0,
+    "verification_state": "auto_confirmed"
+  },
+  {
+    "attributes": {
+      "semantic_type": "free_text"
+    },
+    "confidence": 0.3,
+    "created_at": "2026-06-08T07:12:45.853384+00:00",
+    "evidence": [
+      {
+        "detail": "no name/pattern signal; typed fallback",
+        "source": "value_distribution",
+        "weight": 0.3
+      }
+    ],
+    "pii_class": "unknown",
+    "sign_off": "pending",
+    "target": "vehicles.color",
+    "tier": 0,
+    "verification_state": "unverified"
+  },
+  {
+    "attributes": {
+      "semantic_type": "boolean_flag"
+    },
+    "confidence": 0.82,
+    "created_at": "2026-06-08T07:12:45.853436+00:00",
+    "evidence": [
+      {
+        "detail": "name 'is_electric' suggests boolean_flag",
+        "source": "name_similarity",
+        "weight": 0.6
+      },
+      {
+        "detail": "only 2 distinct values",
+        "source": "value_distribution",
+        "weight": 0.55
+      }
+    ],
+    "pii_class": "none",
+    "sign_off": "not_required",
+    "target": "vehicles.is_electric",
+    "tier": 0,
+    "verification_state": "unverified"
+  },
+  {
+    "attributes": {
+      "semantic_type": "free_text"
+    },
+    "confidence": 0.3,
+    "created_at": "2026-06-08T07:12:45.853341+00:00",
+    "evidence": [
+      {
+        "detail": "no name/pattern signal; typed fallback",
+        "source": "value_distribution",
+        "weight": 0.3
+      }
+    ],
+    "pii_class": "unknown",
+    "sign_off": "pending",
+    "target": "vehicles.make",
+    "tier": 0,
+    "verification_state": "unverified"
+  },
+  {
+    "attributes": {
+      "semantic_type": "free_text"
+    },
+    "confidence": 0.3,
+    "created_at": "2026-06-08T07:12:45.853355+00:00",
+    "evidence": [
+      {
+        "detail": "no name/pattern signal; typed fallback",
+        "source": "value_distribution",
+        "weight": 0.3
+      }
+    ],
+    "pii_class": "unknown",
+    "sign_off": "pending",
+    "target": "vehicles.model",
+    "tier": 0,
+    "verification_state": "unverified"
+  },
+  {
+    "attributes": {
+      "high_stakes": true,
+      "semantic_type": "currency_amount"
+    },
+    "confidence": 0.6,
+    "created_at": "2026-06-08T07:12:45.853405+00:00",
+    "evidence": [
+      {
+        "detail": "name 'price' suggests currency_amount",
+        "source": "name_similarity",
+        "weight": 0.6
+      }
+    ],
+    "pii_class": "none",
+    "sign_off": "pending",
+    "target": "vehicles.price",
+    "tier": 0,
+    "verification_state": "unverified"
+  },
+  {
+    "attributes": {
+      "semantic_type": "free_text"
+    },
+    "confidence": 0.3,
+    "created_at": "2026-06-08T07:12:45.853326+00:00",
+    "evidence": [
+      {
+        "detail": "no name/pattern signal; typed fallback",
+        "source": "value_distribution",
+        "weight": 0.3
+      }
+    ],
+    "pii_class": "unknown",
+    "sign_off": "pending",
+    "target": "vehicles.vin",
+    "tier": 0,
+    "verification_state": "unverified"
+  },
+  {
+    "attributes": {
+      "semantic_type": "numeric_measure"
+    },
+    "confidence": 0.3,
+    "created_at": "2026-06-08T07:12:45.853370+00:00",
+    "evidence": [
+      {
+        "detail": "no name/pattern signal; typed fallback",
+        "source": "value_distribution",
+        "weight": 0.3
+      }
+    ],
+    "pii_class": "unknown",
+    "sign_off": "pending",
+    "target": "vehicles.year",
+    "tier": 0,
+    "verification_state": "unverified"
+  }
+]

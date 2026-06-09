@@ -1,0 +1,268 @@
+{
+  "tables": [
+    {
+      "name": "customers",
+      "columns": [
+        {
+          "name": "customer_id",
+          "declared_type": "integer",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "name": "first_name",
+          "declared_type": "text",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "name": "last_name",
+          "declared_type": "text",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "name": "email",
+          "declared_type": "text",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "name": "phone",
+          "declared_type": "text",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "name": "city",
+          "declared_type": "text",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "name": "country",
+          "declared_type": "text",
+          "nullable": true,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "dealerships",
+      "columns": [
+        {
+          "name": "dealer_id",
+          "declared_type": "integer",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "name": "dealer_name",
+          "declared_type": "text",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "name": "city",
+          "declared_type": "text",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "name": "country",
+          "declared_type": "text",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "name": "phone",
+          "declared_type": "text",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "name": "email",
+          "declared_type": "text",
+          "nullable": true,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "insurance",
+      "columns": [
+        {
+          "name": "policy_id",
+          "declared_type": "integer",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "name": "vehicle_id",
+          "declared_type": "integer",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "name": "customer_id",
+          "declared_type": "integer",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "name": "premium_amount",
+          "declared_type": "double precision",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "name": "provider_name",
+          "declared_type": "text",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "name": "start_date",
+          "declared_type": "text",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "name": "policy_status",
+          "declared_type": "text",
+          "nullable": true,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "maintenance",
+      "columns": [
+        {
+          "name": "maintenance_id",
+          "declared_type": "integer",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "name": "vin",
+          "declared_type": "text",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "name": "service_date",
+          "declared_type": "text",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "name": "description",
+          "declared_type": "text",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "name": "cost",
+          "declared_type": "double precision",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "name": "dealer_id",
+          "declared_type": "integer",
+          "nullable": true,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "sales",
+      "columns": [
+        {
+          "name": "sale_id",
+          "declared_type": "integer",
+          "nullable": false,
+          "primary_key": true
+        },
+        {
+          "name": "customer_id",
+          "declared_type": "integer",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "name": "dealer_id",
+          "declared_type": "integer",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "name": "vin",
+          "declared_type": "text",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "name": "sale_date",
+          "declared_type": "text",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "name": "sale_price",
+          "declared_type": "double precision",
+          "nullable": true,
+          "primary_key": false
+        }
+      ]
+    },
+    {
+      "name": "vehicles",
+      "columns": [
+        {
+          "name": "vin",
+          "declared_type": "text",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "name": "make",
+          "declared_type": "text",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "name": "model",
+          "declared_type": "text",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "name": "year",
+          "declared_type": "integer",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "name": "color",
+          "declared_type": "text",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "name": "price",
+          "declared_type": "double precision",
+          "nullable": true,
+          "primary_key": false
+        },
+        {
+          "name": "is_electric",
+          "declared_type": "integer",
+          "nullable": true,
+          "primary_key": false
+        }
+      ]
+    }
+  ]
+}

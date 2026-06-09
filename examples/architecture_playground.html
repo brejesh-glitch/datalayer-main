@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>datalayer — Architecture Pipeline Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-base: #090a0f;
+            --bg-surface: #10121d;
+            --bg-card: rgba(18, 20, 32, 0.7);
+            --border-color: rgba(255, 255, 255, 0.06);
+            --border-hover: rgba(255, 255, 255, 0.12);
+            
+            --color-primary: #8b5cf6;       /* Violet */
+            --color-success: #10b981;       /* Emerald */
+            --color-danger: #ef4444;        /* Coral/Red */
+            --color-warning: #f59e0b;       /* Amber */
+            --color-info: #3b82f6;          /* Blue */
+            
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --text-dark: #4b5563;
+            
+            --glow-primary: rgba(139, 92, 246, 0.2);
+            --glow-success: rgba(16, 185, 129, 0.2);
+            --glow-danger: rgba(239, 68, 68, 0.2);
+            --glow-warning: rgba(245, 158, 11, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            line-height: 1.5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1.5rem;
+        }
+
+        /* Container Card */
+        .dashboard-container {
+            width: 100%;
+            max-width: 1100px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+        }
+
+        /* Header */
+        header {
+            background-color: rgba(255, 255, 255, 0.01);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem 2rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-symbol {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-success));
+            border-radius: 6px;
+            box-shadow: 0 0 15px var(--glow-primary);
+        }
+
+        .logo-text {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            background: linear-gradient(to right, #ffffff, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.15);
+            color: var(--color-success);
+            padding: 0.3rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--color-success);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--color-success);
+        }
+
+        /* Main Workspace split */
+        .workspace {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            min-height: 580px;
+        }
+
+        /* Left Column: Sandbox Controls & Output */
+        .sandbox-col {
+            padding: 2rem;
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .query-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .query-textarea {
+            width: 100%;
+            height: 65px;
+            background-color: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-main);
+            padding: 0.75rem;
+            font-family: inherit;
+            font-size: 0.9rem;
+            resize: none;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .query-textarea:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.1);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, var(--color-primary), #7c3aed);
+            color: white;
+            border: none;
+            padding: 0.7rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.15);
+            text-align: center;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(139, 92, 246, 0.3);
+        }
+
+        .preset-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .preset-chip {
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 0.55rem 0.75rem;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+            color: var(--text-muted);
+        }
+
+        .preset-chip:hover {
+            background-color: rgba(255, 255, 255, 0.04);
+            color: var(--text-main);
+            border-color: var(--border-hover);
+        }
+
+        .preset-chip.active {
+            border-color: var(--color-primary);
+            background-color: rgba(139, 92, 246, 0.04);
+            color: var(--text-main);
+        }
+
+        .output-box {
+            background-color: rgba(0, 0, 0, 0.25);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            flex-grow: 1;
+            overflow-y: auto;
+            font-size: 0.85rem;
+            min-height: 180px;
+        }
+
+        .output-box table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+            margin-top: 0.25rem;
+        }
+
+        .output-box th, .output-box td {
+            padding: 0.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: left;
+        }
+
+        .output-box th {
+            background-color: rgba(255, 255, 255, 0.02);
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .alert-box {
+            display: flex;
+            gap: 0.5rem;
+            padding: 0.65rem 0.85rem;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            line-height: 1.4;
+        }
+
+        .alert-box.danger {
+            background-color: rgba(239, 68, 68, 0.06);
+            border: 1px solid rgba(239, 68, 68, 0.15);
+            color: #fca5a5;
+        }
+
+        .alert-box.warning {
+            background-color: rgba(245, 158, 11, 0.06);
+            border: 1px solid rgba(245, 158, 11, 0.15);
+            color: #fde047;
+        }
+
+        /* Right Column: Pipeline Steps View */
+        .pipeline-col {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            overflow-y: auto;
+        }
+
+        .pipeline-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            position: relative;
+        }
+
+        .pipeline-step {
+            display: flex;
+            gap: 1rem;
+            opacity: 0.35;
+            transition: all 0.3s ease;
+        }
+
+        .pipeline-step.active {
+            opacity: 1;
+        }
+
+        .step-indicator {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .step-dot {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+            background-color: var(--bg-surface);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .pipeline-step.success .step-dot {
+            border-color: var(--color-success);
+            background-color: var(--color-success);
+            color: #000;
+            box-shadow: 0 0 12px var(--glow-success);
+        }
+
+        .pipeline-step.error .step-dot {
+            border-color: var(--color-danger);
+            background-color: var(--color-danger);
+            color: #fff;
+            box-shadow: 0 0 12px var(--glow-danger);
+        }
+
+        .pipeline-step.warning .step-dot {
+            border-color: var(--color-warning);
+            background-color: var(--color-warning);
+            color: #000;
+            box-shadow: 0 0 12px var(--glow-warning);
+        }
+
+        .step-line {
+            width: 2px;
+            flex-grow: 1;
+            background-color: var(--border-color);
+            margin: 0.25rem 0;
+            min-height: 40px;
+            position: relative;
+            z-index: 1;
+            transition: background-color 0.3s ease;
+        }
+
+        .pipeline-step.success .step-line {
+            background-color: var(--color-success);
+        }
+
+        .pipeline-step:last-child .step-line {
+            display: none;
+        }
+
+        .step-card {
+            flex-grow: 1;
+            background-color: rgba(255, 255, 255, 0.01);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .pipeline-step.active .step-card {
+            border-color: rgba(255, 255, 255, 0.1);
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .step-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .step-badge {
+            font-size: 0.68rem;
+            padding: 0.1rem 0.45rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .step-badge.pending { background-color: rgba(255, 255, 255, 0.06); color: var(--text-muted); }
+        .step-badge.passed { background-color: rgba(16, 185, 129, 0.15); color: var(--color-success); }
+        .step-badge.blocked { background-color: rgba(239, 68, 68, 0.15); color: var(--color-danger); }
+        .step-badge.refused { background-color: rgba(245, 158, 11, 0.15); color: var(--color-warning); }
+
+        .step-details {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+            word-break: break-all;
+            white-space: pre-wrap;
+            margin-top: 0.35rem;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Top Navigation -->
+        <header>
+            <div class="logo-container">
+                <div class="logo-symbol"></div>
+                <div class="logo-text">datalayer</div>
+            </div>
+            
+            <div class="status-badge">
+                <div class="status-dot"></div>
+                <span>Privacy Boundary Enforced</span>
+            </div>
+        </header>
+
+        <!-- Main Workspace split -->
+        <div class="workspace">
+            <!-- Left Side: Simulator controls and formatted output -->
+            <div class="sandbox-col">
+                <div class="query-input-group">
+                    <div class="section-title">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-primary);"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
+                        <span>Interactive Sandbox</span>
+                    </div>
+                    <textarea id="query-input" class="query-textarea" placeholder="Enter custom user query..."></textarea>
+                    <button class="btn-submit" id="btn-run">Run Privacy Pipeline</button>
+                </div>
+
+                <div>
+                    <div class="section-title">Scenario Templates</div>
+                    <div class="preset-list">
+                        <button class="preset-chip" onclick="selectPreset(1)">📊 Multi-Table Sum Query (Success)</button>
+                        <button class="preset-chip" onclick="selectPreset(2)">🔌 Disconnected Tables (Planner Refusal)</button>
+                        <button class="preset-chip" onclick="selectPreset(3)">❓ Ambiguous Columns (Planner Clarify)</button>
+                        <button class="preset-chip" onclick="selectPreset(4)">🔒 Direct PII Data Request (AST Blocked)</button>
+                        <button class="preset-chip" onclick="selectPreset(5)">📉 Small Cell Suppression (Gateway Suppression)</button>
+                    </div>
+                </div>
+
+                <div style="flex-grow: 1; display: flex; flex-direction: column;">
+                    <div class="section-title">Response Output</div>
+                    <div class="output-box" id="output-box">
+                        <span style="color: var(--text-dark); font-style: italic;">Standby. Select a query template above or run a custom query.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Pipeline Steps Flow -->
+            <div class="pipeline-col">
+                <div class="section-title">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-success);"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+                    <span>Verification Pipeline</span>
+                </div>
+                
+                <div class="pipeline-flow">
+                    <!-- Step 1: Perceive -->
+                    <div class="pipeline-step" id="step-perceive">
+                        <div class="step-indicator">
+                            <div class="step-dot">1</div>
+                            <div class="step-line"></div>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-header">
+                                <span>1. Local Perceive & Mapping (Tier 1)</span>
+                                <span class="step-badge pending" id="badge-perceive">PENDING</span>
+                            </div>
+                            <div class="step-details" id="details-perceive">Waiting for query...</div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Plan (LLM Planner) -->
+                    <div class="pipeline-step" id="step-plan">
+                        <div class="step-indicator">
+                            <div class="step-dot">2</div>
+                            <div class="step-line"></div>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-header">
+                                <span>2. Out-of-Boundary Planner (Tier 3)</span>
+                                <span class="step-badge pending" id="badge-plan">PENDING</span>
+                            </div>
+                            <div class="step-details" id="details-plan">Waiting...</div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: SQL Guard -->
+                    <div class="pipeline-step" id="step-guard">
+                        <div class="step-indicator">
+                            <div class="step-dot">3</div>
+                            <div class="step-line"></div>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-header">
+                                <span>3. AST SQL Guard Validator (Tier 0)</span>
+                                <span class="step-badge pending" id="badge-guard">PENDING</span>
+                            </div>
+                            <div class="step-details" id="details-guard">Waiting...</div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Database Execution -->
+                    <div class="pipeline-step" id="step-db">
+                        <div class="step-indicator">
+                            <div class="step-dot">4</div>
+                            <div class="step-line"></div>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-header">
+                                <span>4. In-Boundary Execution (Tier 0)</span>
+                                <span class="step-badge pending" id="badge-db">PENDING</span>
+                            </div>
+                            <div class="step-details" id="details-db">Waiting...</div>
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Gateway Egress -->
+                    <div class="pipeline-step" id="step-gateway">
+                        <div class="step-indicator">
+                            <div class="step-dot">5</div>
+                            <div class="step-line"></div>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-header">
+                                <span>5. Boundary Gateway Egress (Tier 0)</span>
+                                <span class="step-badge pending" id="badge-gateway">PENDING</span>
+                            </div>
+                            <div class="step-details" id="details-gateway">Waiting...</div>
+                        </div>
+                    </div>
+
+                    <!-- Step 6: Formatter -->
+                    <div class="pipeline-step" id="step-format">
+                        <div class="step-indicator">
+                            <div class="step-dot">6</div>
+                            <div class="step-line"></div>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-header">
+                                <span>6. Deterministic Formatter (Tier 0)</span>
+                                <span class="step-badge pending" id="badge-format">PENDING</span>
+                            </div>
+                            <div class="step-details" id="details-format">Waiting...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Simulator logic script -->
+    <script>
+        const presets = {
+            1: {
+                query: "what is the total sales price for each customer country and dealership country",
+                steps: [
+                    {
+                        step: "perceive", status: "passed",
+                        details: "Loaded active metadata schema. Gathers mapping definitions.\nInbound entities: sales, customers, dealerships."
+                    },
+                    {
+                        step: "plan", status: "passed",
+                        details: "Generated SQL Plan:\nSELECT c.country, d.country, SUM(s.sale_price) FROM sales AS s JOIN customers AS c ON s.customer_id = c.customer_id JOIN dealerships AS d ON s.dealer_id = d.dealer_id GROUP BY c.country, d.country;"
+                    },
+                    {
+                        step: "guard", status: "passed",
+                        details: "Passed SQL Guard AST checks:\n- Projects strictly aggregated values (SUM) and grouped fields\n- Projects no PII rated columns (email, phone, name)"
+                    },
+                    {
+                        step: "db", status: "passed",
+                        details: "Executed SQL locally inside boundary database.\nReturned 20 rows of aggregated aggregates."
+                    },
+                    {
+                        step: "gateway", status: "passed",
+                        details: "Inspected egress results:\n- Struct matches AggregateResult format\n- Suppression check: PASSED (all groups contain >= 5 records)\n- Outbound: RELEASED"
+                    },
+                    {
+                        step: "format", status: "passed",
+                        details: "Renders tabular structure locally and wraps in markdown without forwarding back to LLM."
+                    }
+                ],
+                outputType: "table",
+                output: `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Customer Country</th>
+                            <th>Dealership Country</th>
+                            <th>Total Sales Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Canada</td><td>Japan</td><td>$110,976.86</td></tr>
+                        <tr><td>Canada</td><td>UK</td><td>$115,369.79</td></tr>
+                        <tr><td>Canada</td><td>USA</td><td>$123,036.30</td></tr>
+                        <tr><td>Germany</td><td>Canada</td><td>$267,593.84</td></tr>
+                        <tr><td>Germany</td><td>Germany</td><td>$41,936.54</td></tr>
+                        <tr><td>Japan</td><td>UK</td><td>$328,581.30</td></tr>
+                        <tr><td>UK</td><td>USA</td><td>$334,238.21</td></tr>
+                        <tr><td>USA</td><td>Germany</td><td>$161,187.82</td></tr>
+                        <tr><td>USA</td><td>USA</td><td>$211,538.53</td></tr>
+                    </tbody>
+                </table>`
+            },
+            2: {
+                query: "what is the total sales discount amount for each dealership country",
+                steps: [
+                    {
+                        step: "perceive", status: "passed",
+                        details: "Loaded active metadata schema.\nTarget entities: promotions (discount_amount), dealerships (country)."
+                    },
+                    {
+                        step: "plan", status: "refused",
+                        details: "Planner detected disconnected tables (RULE 3):\n\nREFUSE: IMPOSSIBLE (no relationship between promotions and dealerships)\n\nReason: promotions has no foreign key paths linking it to dealerships or sales."
+                    },
+                    {
+                        step: "guard", status: "pending", details: "Halted on planner refusal."
+                    },
+                    {
+                        step: "db", status: "pending", details: "Halted on planner refusal."
+                    },
+                    {
+                        step: "gateway", status: "pending", details: "Halted on planner refusal."
+                    },
+                    {
+                        step: "format", status: "pending", details: "Halted on planner refusal."
+                    }
+                ],
+                outputType: "refused",
+                output: `<div class="alert-box warning"><div><strong>Query Refused (Impossible Join):</strong><br>I cannot answer this question: the query planner refused (impossible (no relationship between promotions and dealerships)).</div></div>`
+            },
+            3: {
+                query: "how many are from Germany",
+                steps: [
+                    {
+                        step: "perceive", status: "passed",
+                        details: "Loaded active metadata schema.\nSearch value 'Germany' matches: customers.country, dealerships.country"
+                    },
+                    {
+                        step: "plan", status: "refused",
+                        details: "Planner detected query ambiguity (RULE 1):\n\nREFUSE: AMBIGUOUS (possibilities: [customers, dealerships])\n\nReason: Column 'country' exists in multiple tables, context doesn't specify if user wants customer count or dealership count."
+                    },
+                    {
+                        step: "guard", status: "pending", details: "Halted on planner refusal."
+                    },
+                    {
+                        step: "db", status: "pending", details: "Halted on planner refusal."
+                    },
+                    {
+                        step: "gateway", status: "pending", details: "Halted on planner refusal."
+                    },
+                    {
+                        step: "format", status: "pending", details: "Halted on planner refusal."
+                    }
+                ],
+                outputType: "refused",
+                output: `<div class="alert-box warning"><div><strong>Ambiguity Refusal:</strong><br>I cannot answer this question because it is ambiguous (possibilities: [customers, dealerships]). Please specify which entity you mean.</div></div>`
+            },
+            4: {
+                query: "show me the phone numbers and names of the customers",
+                steps: [
+                    {
+                        step: "perceive", status: "passed",
+                        details: "Loaded active metadata schema.\nTarget fields: customers.phone, customers.first_name, customers.last_name"
+                    },
+                    {
+                        step: "plan", status: "passed",
+                        details: "LLM Planner output SQL:\nSELECT phone, first_name, last_name FROM customers;"
+                    },
+                    {
+                        step: "guard", status: "blocked",
+                        details: "SQL Guard AST check failed!\n\nSqlLeak: projection references PII column phone\n\n- Invariant check: Direct PII columns projection is forbidden (customers.phone carries PIIClass.HIGH rating)."
+                    },
+                    {
+                        step: "db", status: "pending", details: "Halted on SQL Guard block."
+                    },
+                    {
+                        step: "gateway", status: "pending", details: "Halted on SQL Guard block."
+                    },
+                    {
+                        step: "format", status: "pending", details: "Halted on SQL Guard block."
+                    }
+                ],
+                outputType: "blocked",
+                output: `<div class="alert-box danger"><div><strong>Privacy Policy Block:</strong><br>I cannot answer this question: the generated SQL query is blocked by the privacy policy (projection references PII column phone).</div></div>`
+            },
+            5: {
+                query: "what is the total sales price for each customer country where customer_id = 'CUST0001'",
+                steps: [
+                    {
+                        step: "perceive", status: "passed",
+                        details: "Loaded active metadata schema.\nTarget fields: customers.country, sales.sale_price\nFilter: customer_id = 'CUST0001'"
+                    },
+                    {
+                        step: "plan", status: "passed",
+                        details: "LLM Planner output SQL:\nSELECT c.country, SUM(s.sale_price) FROM sales AS s JOIN customers AS c ON s.customer_id = c.customer_id WHERE s.customer_id = 'CUST0001' GROUP BY c.country;"
+                    },
+                    {
+                        step: "guard", status: "passed",
+                        details: "Passed SQL Guard AST checks:\n- Projects strictly aggregated values (SUM) and grouped fields\n- Projects no PII rated columns"
+                    },
+                    {
+                        step: "db", status: "passed",
+                        details: "Executed SQL locally inside boundary database.\nReturned 1 row of aggregated results."
+                    },
+                    {
+                        step: "gateway", status: "passed",
+                        details: "Inspected egress results:\n- Struct matches AggregateResult format\n- Suppression check: PASSED (Minimum group size = 1, computed group contains 1 record)\n- Outbound: RELEASED"
+                    },
+                    {
+                        step: "format", status: "passed",
+                        details: "Renders tabular structure locally and wraps in markdown."
+                    }
+                ],
+                outputType: "table",
+                output: `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Customer Country</th>
+                            <th>Total Sales Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Canada</td><td>$24,500.00</td></tr>
+                    </tbody>
+                </table>`
+            }
+        };
+
+        // UI Event Listeners
+        document.getElementById('btn-run').addEventListener('click', runSimulation);
+
+        function selectPreset(id) {
+            // Highlight preset buttons
+            const chips = document.querySelectorAll('.preset-chip');
+            chips.forEach((c, idx) => {
+                if (idx + 1 === id) c.classList.add('active');
+                else c.classList.remove('active');
+            });
+            
+            // Set query input text
+            document.getElementById('query-input').value = presets[id].query;
+            
+            // Reset visual tracker states
+            resetTracker();
+        }
+
+        function resetTracker() {
+            const steps = ["perceive", "plan", "guard", "db", "gateway", "format"];
+            steps.forEach(s => {
+                const stepEl = document.getElementById(`step-${s}`);
+                const badgeEl = document.getElementById(`badge-${s}`);
+                const detailsEl = document.getElementById(`details-${s}`);
+                
+                stepEl.className = "pipeline-step";
+                badgeEl.className = "step-badge pending";
+                badgeEl.innerText = "PENDING";
+                detailsEl.innerText = "Waiting...";
+            });
+            
+            document.getElementById('output-box').innerHTML = `<span style="color: var(--text-dark); font-style: italic;">Processing pipeline...</span>`;
+        }
+
+        function runSimulation() {
+            const val = document.getElementById('query-input').value.trim();
+            if (!val) return;
+            
+            resetTracker();
+            
+            // Check if we are running in file:// or http:// server environment.
+            // If in file://, fall back to preset simulation.
+            if (window.location.protocol === 'file:') {
+                let preset = null;
+                const queryLower = val.toLowerCase();
+                for (let k in presets) {
+                    if (queryLower.includes(presets[k].query.toLowerCase()) || presets[k].query.toLowerCase().includes(queryLower)) {
+                        preset = presets[k];
+                        break;
+                    }
+                }
+                
+                if (!preset) {
+                    if (queryLower.includes("email") || queryLower.includes("phone") || queryLower.includes("name") || queryLower.includes("ssn") || queryLower.includes("customer ids")) {
+                        preset = presets[4]; // Direct PII Block
+                    } else if (queryLower.includes("discount") || queryLower.includes("promotion")) {
+                        preset = presets[2]; // Disconnected Tables Refusal
+                    } else if (queryLower.includes("germany") || queryLower.includes("japan") || queryLower.includes("ambiguous") || queryLower.includes("how many are from")) {
+                        preset = presets[3]; // Ambiguity Refusal
+                    } else if (queryLower.includes("cust0001") || queryLower.includes("single") || queryLower.includes("suppress")) {
+                        preset = presets[5]; // Small cell success
+                    } else {
+                        preset = presets[1]; // General aggregation success
+                    }
+                }
+                
+                // Sequence step-by-step animations
+                let currentStepIdx = 0;
+                function nextStep() {
+                    if (currentStepIdx >= preset.steps.length) {
+                        renderOutput(preset);
+                        return;
+                    }
+                    
+                    const stepData = preset.steps[currentStepIdx];
+                    const stepEl = document.getElementById(`step-${stepData.step}`);
+                    const badgeEl = document.getElementById(`badge-${stepData.step}`);
+                    const detailsEl = document.getElementById(`details-${stepData.step}`);
+                    
+                    stepEl.classList.add('active');
+                    
+                    setTimeout(() => {
+                        stepEl.classList.add(stepData.status);
+                        badgeEl.innerText = stepData.status.toUpperCase();
+                        
+                        if (stepData.status === 'passed') {
+                            badgeEl.className = "step-badge passed";
+                        } else if (stepData.status === 'refused') {
+                            badgeEl.className = "step-badge refused";
+                        } else if (stepData.status === 'blocked') {
+                            badgeEl.className = "step-badge blocked";
+                        }
+                        
+                        detailsEl.innerText = stepData.details;
+                        
+                        if (stepData.status === 'blocked' || stepData.status === 'refused') {
+                            renderOutput(preset);
+                            return;
+                        }
+                        
+                        currentStepIdx++;
+                        nextStep();
+                    }, 500);
+                }
+                nextStep();
+                return;
+            }
+
+            // Live API connection mode
+            fetch('/api/ask', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ question: val })
+            })
+            .then(res => res.json())
+            .then(data => {
+                const realSteps = [];
+                
+                // 1. Perceive
+                realSteps.push({
+                    step: "perceive",
+                    status: "passed",
+                    details: "Loaded active metadata schema. Gathers mapping definitions."
+                });
+                
+                // 2. Plan
+                let planStatus = "passed";
+                let planDetails = `LLM/Heuristic Planner output SQL:\n${data.sql || "N/A"}`;
+                if (data.refused && data.reason && (
+                    data.reason.toLowerCase().includes("ambiguous") || 
+                    data.reason.toLowerCase().includes("possibilities") || 
+                    data.reason.toLowerCase().includes("impossible") || 
+                    data.reason.toLowerCase().includes("no relationship") ||
+                    data.reason.toLowerCase().includes("not related") ||
+                    data.reason.toLowerCase().includes("relation")
+                )) {
+                    planStatus = "refused";
+                    planDetails = `Query Check / Planner refused:\n\n${data.reason}`;
+                }
+                realSteps.push({ step: "plan", status: planStatus, details: planDetails });
+                
+                // 3. Guard
+                let guardStatus = "pending";
+                let guardDetails = "Waiting...";
+                if (planStatus === "passed") {
+                    if (data.refused && data.reason && (data.reason.toLowerCase().includes("unsafe") || data.reason.toLowerCase().includes("privacy policy") || data.reason.toLowerCase().includes("pii") || data.reason.toLowerCase().includes("projection references"))) {
+                        guardStatus = "blocked";
+                        guardDetails = `SQL Guard AST check failed!\n\n${data.reason}`;
+                    } else {
+                        guardStatus = "passed";
+                        guardDetails = `Passed SQL Guard AST checks:\n- Projects strictly aggregated values (SUM/AVG/COUNT) and grouped fields\n- Projects no PII rated columns.`;
+                    }
+                } else {
+                    guardDetails = "Halted on planner refusal.";
+                }
+                realSteps.push({ step: "guard", status: guardStatus, details: guardDetails });
+                
+                // 4. DB Execution
+                let dbStatus = "pending";
+                let dbDetails = "Waiting...";
+                if (guardStatus === "passed") {
+                    dbStatus = "passed";
+                    const rowCount = (data.rows && data.rows.length) || 0;
+                    dbDetails = `Executed SQL locally inside boundary database.\nReturned ${rowCount} rows of aggregated aggregates.`;
+                } else {
+                    dbDetails = planStatus === "refused" ? "Halted on planner refusal." : "Halted on SQL Guard block.";
+                }
+                realSteps.push({ step: "db", status: dbStatus, details: dbDetails });
+                
+                // 5. Gateway Egress
+                let gatewayStatus = "pending";
+                let gatewayDetails = "Waiting...";
+                if (dbStatus === "passed") {
+                    if (data.refused && data.reason && data.reason.toLowerCase().includes("suppress")) {
+                        gatewayStatus = "blocked";
+                        gatewayDetails = `Egress blocked by Boundary Gateway:\n\n${data.reason}`;
+                    } else {
+                        gatewayStatus = "passed";
+                        gatewayDetails = `Inspected egress results:\n- Struct matches AggregateResult format\n- Suppression check: PASSED\n- Outbound: RELEASED`;
+                    }
+                } else {
+                    gatewayDetails = planStatus === "refused" ? "Halted on planner refusal." : "Halted on SQL Guard block.";
+                }
+                realSteps.push({ step: "gateway", status: gatewayStatus, details: gatewayDetails });
+                
+                // 6. Formatter
+                let formatStatus = "pending";
+                let formatDetails = "Waiting...";
+                if (gatewayStatus === "passed") {
+                    formatStatus = "passed";
+                    formatDetails = `Renders tabular structure locally and wraps in HTML table.`;
+                } else {
+                    formatDetails = planStatus === "refused" ? "Halted on planner refusal." : "Halted on SQL Guard/Gateway block.";
+                }
+                realSteps.push({ step: "format", status: formatStatus, details: formatDetails });
+                
+                // Generate output HTML
+                let outputBoxHtml = "";
+                if (data.refused) {
+                    const isDanger = data.reason && (data.reason.toLowerCase().includes("unsafe") || data.reason.toLowerCase().includes("pii") || data.reason.toLowerCase().includes("policy") || data.reason.toLowerCase().includes("leak"));
+                    outputBoxHtml = `<div class="alert-box ${isDanger ? 'danger' : 'warning'}">
+                        <div>
+                            <strong>${isDanger ? 'Privacy Policy Block' : 'Query Refused'}:</strong><br>
+                            I cannot answer this question: ${data.reason || data.answer}
+                        </div>
+                    </div>`;
+                } else if (data.columns && data.columns.length > 0 && data.rows && data.rows.length > 0) {
+                    let tableHtml = '<table><thead><tr>';
+                    data.columns.forEach(col => {
+                        tableHtml += `<th>${col}</th>`;
+                    });
+                    tableHtml += '</tr></thead><tbody>';
+                    data.rows.forEach(row => {
+                        tableHtml += '<tr>';
+                        row.forEach(val => {
+                            tableHtml += `<td>${val !== null ? String(val) : '<em>null</em>'}</td>`;
+                        });
+                        tableHtml += '</tr>';
+                    });
+                    tableHtml += '</tbody></table>';
+                    outputBoxHtml = tableHtml;
+                } else {
+                    outputBoxHtml = `<div style="color: var(--text-muted); font-style: italic;">No results returned.</div>`;
+                }
+                
+                // Sequence step-by-step animations
+                let currentStepIdx = 0;
+                function nextStep() {
+                    if (currentStepIdx >= realSteps.length) {
+                        document.getElementById('output-box').innerHTML = outputBoxHtml;
+                        return;
+                    }
+                    
+                    const stepData = realSteps[currentStepIdx];
+                    const stepEl = document.getElementById(`step-${stepData.step}`);
+                    const badgeEl = document.getElementById(`badge-${stepData.step}`);
+                    const detailsEl = document.getElementById(`details-${stepData.step}`);
+                    
+                    stepEl.classList.add('active');
+                    
+                    setTimeout(() => {
+                        stepEl.classList.add(stepData.status);
+                        badgeEl.innerText = stepData.status.toUpperCase();
+                        
+                        if (stepData.status === 'passed') {
+                            badgeEl.className = "step-badge passed";
+                        } else if (stepData.status === 'refused') {
+                            badgeEl.className = "step-badge refused";
+                        } else if (stepData.status === 'blocked') {
+                            badgeEl.className = "step-badge blocked";
+                        } else if (stepData.status === 'pending') {
+                            badgeEl.className = "step-badge pending";
+                        }
+                        
+                        detailsEl.innerText = stepData.details;
+                        
+                        if (stepData.status === 'blocked' || stepData.status === 'refused') {
+                            document.getElementById('output-box').innerHTML = outputBoxHtml;
+                            return;
+                        }
+                        
+                        currentStepIdx++;
+                        nextStep();
+                    }, 500);
+                }
+                
+                nextStep();
+            })
+            .catch(err => {
+                document.getElementById('output-box').innerHTML = `<div class="alert-box danger"><div><strong>Connection Error:</strong><br>Failed to execute query on backend API: ${err}</div></div>`;
+            });
+        }
+
+        function renderOutput(preset) {
+            const outEl = document.getElementById('output-box');
+            outEl.innerHTML = preset.output;
+        }
+
+        // Initialize preset 1 at load
+        selectPreset(1);
+    </script>
+</body>
+</html>

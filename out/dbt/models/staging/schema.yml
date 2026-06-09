@@ -1,0 +1,78 @@
+version: 2
+
+sources:
+  - name: raw
+    tables:
+      - name: customers
+      - name: dealerships
+      - name: maintenance
+      - name: sales
+      - name: vehicles
+
+models:
+  - name: stg_customers
+    columns:
+      - name: customer_id
+        description: "identifier (pii: none)"
+        tests:
+          - unique
+          - not_null
+  - name: stg_dealerships
+    columns:
+      - name: dealer_id
+        description: "identifier (pii: none)"
+        tests:
+          - unique
+          - not_null
+  - name: stg_maintenance
+    columns:
+      - name: dealer_id
+        description: "foreign_key (pii: none)"
+        tests:
+          - relationships:
+              to: ref('stg_dealerships')
+              field: dealer_id
+      - name: maintenance_id
+        description: "identifier (pii: none)"
+        tests:
+          - unique
+          - not_null
+      - name: service_date
+        description: "date (pii: none)"
+      - name: vin
+        description: "foreign_key (pii: none)"
+        tests:
+          - relationships:
+              to: ref('stg_vehicles')
+              field: vin
+  - name: stg_sales
+    columns:
+      - name: customer_id
+        description: "foreign_key (pii: none)"
+        tests:
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+      - name: dealer_id
+        description: "foreign_key (pii: none)"
+        tests:
+          - relationships:
+              to: ref('stg_dealerships')
+              field: dealer_id
+      - name: sale_date
+        description: "date (pii: none)"
+      - name: sale_id
+        description: "identifier (pii: none)"
+        tests:
+          - unique
+          - not_null
+      - name: vin
+        description: "foreign_key (pii: none)"
+        tests:
+          - relationships:
+              to: ref('stg_vehicles')
+              field: vin
+  - name: stg_vehicles
+    columns:
+      - name: is_electric
+        description: "boolean_flag (pii: none)"

@@ -1,0 +1,900 @@
+{
+  "schema": {
+    "tables": [
+      {
+        "name": "customers",
+        "columns": [
+          {
+            "name": "customer_id",
+            "declared_type": "integer",
+            "nullable": false,
+            "primary_key": true
+          },
+          {
+            "name": "first_name",
+            "declared_type": "text",
+            "nullable": true,
+            "primary_key": false
+          },
+          {
+            "name": "last_name",
+            "declared_type": "text",
+            "nullable": true,
+            "primary_key": false
+          },
+          {
+            "name": "email",
+            "declared_type": "text",
+            "nullable": true,
+            "primary_key": false
+          },
+          {
+            "name": "phone",
+            "declared_type": "text",
+            "nullable": true,
+            "primary_key": false
+          },
+          {
+            "name": "city",
+            "declared_type": "text",
+            "nullable": true,
+            "primary_key": false
+          },
+          {
+            "name": "country",
+            "declared_type": "text",
+            "nullable": true,
+            "primary_key": false
+          }
+        ]
+      },
+      {
+        "name": "dealerships",
+        "columns": [
+          {
+            "name": "dealer_id",
+            "declared_type": "integer",
+            "nullable": false,
+            "primary_key": true
+          },
+          {
+            "name": "dealer_name",
+            "declared_type": "text",
+            "nullable": true,
+            "primary_key": false
+          },
+          {
+            "name": "city",
+            "declared_type": "text",
+            "nullable": true,
+            "primary_key": false
+          },
+          {
+            "name": "country",
+            "declared_type": "text",
+            "nullable": true,
+            "primary_key": false
+          },
+          {
+            "name": "phone",
+            "declared_type": "text",
+            "nullable": true,
+            "primary_key": false
+          },
+          {
+            "name": "email",
+            "declared_type": "text",
+            "nullable": true,
+            "primary_key": false
+          }
+        ]
+      },
+      {
+        "name": "insurance",
+        "columns": [
+          {
+            "name": "policy_id",
+            "declared_type": "integer",
+            "nullable": false,
+            "primary_key": true
+          },
+          {
+            "name": "vehicle_id",
+            "declared_type": "integer",
+            "nullable": true,
+            "primary_key": false
+          },
+          {
+            "name": "customer_id",
+            "declared_type": "integer",
+            "nullable": true,
+            "primary_key": false
+          },
+          {
+            "name": "premium_amount",
+            "declared_type": "double precision",
+            "nullable": true,
+            "primary_key": false
+          },
+          {
+            "name": "provider_name",
+            "declared_type": "text",
+            "nullable": true,
+            "primary_key": false
+          },
+          {
+            "name": "start_date",
+            "declared_type": "text",
+            "nullable": true,
+            "primary_key": false
+          },
+          {
+            "name": "policy_status",
+            "declared_type": "text",
+            "nullable": true,
+            "primary_key": false
+          }
+        ]
+      },
+      {
+        "name": "maintenance",
+        "columns": [
+          {
+            "name": "maintenance_id",
+            "declared_type": "integer",
+            "nullable": false,
+            "primary_key": true
+          },
+          {
+            "name": "vin",
+            "declared_type": "text",
+            "nullable": true,
+            "primary_key": false
+          },
+          {
+            "name": "service_date",
+            "declared_type": "text",
+            "nullable": true,
+            "primary_key": false
+          },
+          {
+            "name": "description",
+            "declared_type": "text",
+            "nullable": true,
+            "primary_key": false
+          },
+          {
+            "name": "cost",
+            "declared_type": "double precision",
+            "nullable": true,
+            "primary_key": false
+          },
+          {
+            "name": "dealer_id",
+            "declared_type": "integer",
+            "nullable": true,
+            "primary_key": false
+          }
+        ]
+      },
+      {
+        "name": "sales",
+        "columns": [
+          {
+            "name": "sale_id",
+            "declared_type": "integer",
+            "nullable": false,
+            "primary_key": true
+          },
+          {
+            "name": "customer_id",
+            "declared_type": "integer",
+            "nullable": true,
+            "primary_key": false
+          },
+          {
+            "name": "dealer_id",
+            "declared_type": "integer",
+            "nullable": true,
+            "primary_key": false
+          },
+          {
+            "name": "vin",
+            "declared_type": "text",
+            "nullable": true,
+            "primary_key": false
+          },
+          {
+            "name": "sale_date",
+            "declared_type": "text",
+            "nullable": true,
+            "primary_key": false
+          },
+          {
+            "name": "sale_price",
+            "declared_type": "double precision",
+            "nullable": true,
+            "primary_key": false
+          }
+        ]
+      },
+      {
+        "name": "vehicles",
+        "columns": [
+          {
+            "name": "vin",
+            "declared_type": "text",
+            "nullable": true,
+            "primary_key": false
+          },
+          {
+            "name": "make",
+            "declared_type": "text",
+            "nullable": true,
+            "primary_key": false
+          },
+          {
+            "name": "model",
+            "declared_type": "text",
+            "nullable": true,
+            "primary_key": false
+          },
+          {
+            "name": "year",
+            "declared_type": "integer",
+            "nullable": true,
+            "primary_key": false
+          },
+          {
+            "name": "color",
+            "declared_type": "text",
+            "nullable": true,
+            "primary_key": false
+          },
+          {
+            "name": "price",
+            "declared_type": "double precision",
+            "nullable": true,
+            "primary_key": false
+          },
+          {
+            "name": "is_electric",
+            "declared_type": "integer",
+            "nullable": true,
+            "primary_key": false
+          }
+        ]
+      }
+    ]
+  },
+  "fingerprints": [
+    {
+      "table": "insurance",
+      "name": "policy_id",
+      "declared_type": "integer",
+      "row_count": 5,
+      "null_count": 0,
+      "distinct_count": 5,
+      "primary_key": true,
+      "min_length": 3,
+      "max_length": 3,
+      "pattern_matches": {}
+    },
+    {
+      "table": "insurance",
+      "name": "vehicle_id",
+      "declared_type": "integer",
+      "row_count": 5,
+      "null_count": 0,
+      "distinct_count": 5,
+      "primary_key": false,
+      "min_length": 1,
+      "max_length": 1,
+      "pattern_matches": {}
+    },
+    {
+      "table": "insurance",
+      "name": "customer_id",
+      "declared_type": "integer",
+      "row_count": 5,
+      "null_count": 0,
+      "distinct_count": 5,
+      "primary_key": false,
+      "min_length": 1,
+      "max_length": 1,
+      "pattern_matches": {}
+    },
+    {
+      "table": "insurance",
+      "name": "premium_amount",
+      "declared_type": "double precision",
+      "row_count": 5,
+      "null_count": 0,
+      "distinct_count": 5,
+      "primary_key": false,
+      "min_length": 3,
+      "max_length": 6,
+      "pattern_matches": {}
+    },
+    {
+      "table": "insurance",
+      "name": "provider_name",
+      "declared_type": "text",
+      "row_count": 5,
+      "null_count": 0,
+      "distinct_count": 3,
+      "primary_key": false,
+      "min_length": 15,
+      "max_length": 19,
+      "pattern_matches": {}
+    },
+    {
+      "table": "insurance",
+      "name": "start_date",
+      "declared_type": "text",
+      "row_count": 5,
+      "null_count": 0,
+      "distinct_count": 5,
+      "primary_key": false,
+      "min_length": 10,
+      "max_length": 10,
+      "pattern_matches": {
+        "date_iso": 1.0
+      }
+    },
+    {
+      "table": "insurance",
+      "name": "policy_status",
+      "declared_type": "text",
+      "row_count": 5,
+      "null_count": 0,
+      "distinct_count": 3,
+      "primary_key": false,
+      "min_length": 6,
+      "max_length": 7,
+      "pattern_matches": {}
+    },
+    {
+      "table": "maintenance",
+      "name": "maintenance_id",
+      "declared_type": "integer",
+      "row_count": 6,
+      "null_count": 0,
+      "distinct_count": 6,
+      "primary_key": true,
+      "min_length": 1,
+      "max_length": 1,
+      "pattern_matches": {}
+    },
+    {
+      "table": "maintenance",
+      "name": "vin",
+      "declared_type": "text",
+      "row_count": 6,
+      "null_count": 0,
+      "distinct_count": 5,
+      "primary_key": false,
+      "min_length": 10,
+      "max_length": 10,
+      "pattern_matches": {}
+    },
+    {
+      "table": "maintenance",
+      "name": "service_date",
+      "declared_type": "text",
+      "row_count": 6,
+      "null_count": 0,
+      "distinct_count": 6,
+      "primary_key": false,
+      "min_length": 10,
+      "max_length": 10,
+      "pattern_matches": {
+        "date_iso": 1.0
+      }
+    },
+    {
+      "table": "maintenance",
+      "name": "description",
+      "declared_type": "text",
+      "row_count": 6,
+      "null_count": 0,
+      "distinct_count": 6,
+      "primary_key": false,
+      "min_length": 19,
+      "max_length": 29,
+      "pattern_matches": {}
+    },
+    {
+      "table": "maintenance",
+      "name": "cost",
+      "declared_type": "double precision",
+      "row_count": 6,
+      "null_count": 0,
+      "distinct_count": 6,
+      "primary_key": false,
+      "min_length": 1,
+      "max_length": 5,
+      "pattern_matches": {}
+    },
+    {
+      "table": "maintenance",
+      "name": "dealer_id",
+      "declared_type": "integer",
+      "row_count": 6,
+      "null_count": 0,
+      "distinct_count": 3,
+      "primary_key": false,
+      "min_length": 3,
+      "max_length": 3,
+      "pattern_matches": {}
+    },
+    {
+      "table": "customers",
+      "name": "customer_id",
+      "declared_type": "integer",
+      "row_count": 5,
+      "null_count": 0,
+      "distinct_count": 5,
+      "primary_key": true,
+      "min_length": 1,
+      "max_length": 1,
+      "pattern_matches": {}
+    },
+    {
+      "table": "customers",
+      "name": "first_name",
+      "declared_type": "text",
+      "row_count": 5,
+      "null_count": 0,
+      "distinct_count": 5,
+      "primary_key": false,
+      "min_length": 3,
+      "max_length": 5,
+      "pattern_matches": {}
+    },
+    {
+      "table": "customers",
+      "name": "last_name",
+      "declared_type": "text",
+      "row_count": 5,
+      "null_count": 0,
+      "distinct_count": 5,
+      "primary_key": false,
+      "min_length": 5,
+      "max_length": 6,
+      "pattern_matches": {}
+    },
+    {
+      "table": "customers",
+      "name": "email",
+      "declared_type": "text",
+      "row_count": 5,
+      "null_count": 0,
+      "distinct_count": 5,
+      "primary_key": false,
+      "min_length": 22,
+      "max_length": 23,
+      "pattern_matches": {
+        "email": 1.0
+      }
+    },
+    {
+      "table": "customers",
+      "name": "phone",
+      "declared_type": "text",
+      "row_count": 5,
+      "null_count": 0,
+      "distinct_count": 5,
+      "primary_key": false,
+      "min_length": 12,
+      "max_length": 12,
+      "pattern_matches": {
+        "phone_us": 1.0
+      }
+    },
+    {
+      "table": "customers",
+      "name": "city",
+      "declared_type": "text",
+      "row_count": 5,
+      "null_count": 0,
+      "distinct_count": 5,
+      "primary_key": false,
+      "min_length": 5,
+      "max_length": 8,
+      "pattern_matches": {}
+    },
+    {
+      "table": "customers",
+      "name": "country",
+      "declared_type": "text",
+      "row_count": 5,
+      "null_count": 0,
+      "distinct_count": 5,
+      "primary_key": false,
+      "min_length": 5,
+      "max_length": 14,
+      "pattern_matches": {}
+    },
+    {
+      "table": "dealerships",
+      "name": "dealer_id",
+      "declared_type": "integer",
+      "row_count": 3,
+      "null_count": 0,
+      "distinct_count": 3,
+      "primary_key": true,
+      "min_length": 3,
+      "max_length": 3,
+      "pattern_matches": {}
+    },
+    {
+      "table": "dealerships",
+      "name": "dealer_name",
+      "declared_type": "text",
+      "row_count": 3,
+      "null_count": 0,
+      "distinct_count": 3,
+      "primary_key": false,
+      "min_length": 11,
+      "max_length": 11,
+      "pattern_matches": {}
+    },
+    {
+      "table": "dealerships",
+      "name": "city",
+      "declared_type": "text",
+      "row_count": 3,
+      "null_count": 0,
+      "distinct_count": 3,
+      "primary_key": false,
+      "min_length": 4,
+      "max_length": 8,
+      "pattern_matches": {}
+    },
+    {
+      "table": "dealerships",
+      "name": "country",
+      "declared_type": "text",
+      "row_count": 3,
+      "null_count": 0,
+      "distinct_count": 3,
+      "primary_key": false,
+      "min_length": 5,
+      "max_length": 14,
+      "pattern_matches": {}
+    },
+    {
+      "table": "dealerships",
+      "name": "phone",
+      "declared_type": "text",
+      "row_count": 3,
+      "null_count": 0,
+      "distinct_count": 3,
+      "primary_key": false,
+      "min_length": 12,
+      "max_length": 12,
+      "pattern_matches": {
+        "phone_us": 1.0
+      }
+    },
+    {
+      "table": "dealerships",
+      "name": "email",
+      "declared_type": "text",
+      "row_count": 3,
+      "null_count": 0,
+      "distinct_count": 3,
+      "primary_key": false,
+      "min_length": 19,
+      "max_length": 24,
+      "pattern_matches": {
+        "email": 1.0
+      }
+    },
+    {
+      "table": "sales",
+      "name": "sale_id",
+      "declared_type": "integer",
+      "row_count": 6,
+      "null_count": 0,
+      "distinct_count": 6,
+      "primary_key": true,
+      "min_length": 4,
+      "max_length": 4,
+      "pattern_matches": {}
+    },
+    {
+      "table": "sales",
+      "name": "customer_id",
+      "declared_type": "integer",
+      "row_count": 6,
+      "null_count": 0,
+      "distinct_count": 5,
+      "primary_key": false,
+      "min_length": 1,
+      "max_length": 1,
+      "pattern_matches": {}
+    },
+    {
+      "table": "sales",
+      "name": "dealer_id",
+      "declared_type": "integer",
+      "row_count": 6,
+      "null_count": 0,
+      "distinct_count": 3,
+      "primary_key": false,
+      "min_length": 3,
+      "max_length": 3,
+      "pattern_matches": {}
+    },
+    {
+      "table": "sales",
+      "name": "vin",
+      "declared_type": "text",
+      "row_count": 6,
+      "null_count": 0,
+      "distinct_count": 5,
+      "primary_key": false,
+      "min_length": 10,
+      "max_length": 10,
+      "pattern_matches": {}
+    },
+    {
+      "table": "sales",
+      "name": "sale_date",
+      "declared_type": "text",
+      "row_count": 6,
+      "null_count": 0,
+      "distinct_count": 6,
+      "primary_key": false,
+      "min_length": 10,
+      "max_length": 10,
+      "pattern_matches": {
+        "date_iso": 1.0
+      }
+    },
+    {
+      "table": "sales",
+      "name": "sale_price",
+      "declared_type": "double precision",
+      "row_count": 6,
+      "null_count": 0,
+      "distinct_count": 6,
+      "primary_key": false,
+      "min_length": 5,
+      "max_length": 5,
+      "pattern_matches": {}
+    },
+    {
+      "table": "vehicles",
+      "name": "vin",
+      "declared_type": "text",
+      "row_count": 5,
+      "null_count": 0,
+      "distinct_count": 5,
+      "primary_key": false,
+      "min_length": 10,
+      "max_length": 10,
+      "pattern_matches": {}
+    },
+    {
+      "table": "vehicles",
+      "name": "make",
+      "declared_type": "text",
+      "row_count": 5,
+      "null_count": 0,
+      "distinct_count": 5,
+      "primary_key": false,
+      "min_length": 3,
+      "max_length": 7,
+      "pattern_matches": {}
+    },
+    {
+      "table": "vehicles",
+      "name": "model",
+      "declared_type": "text",
+      "row_count": 5,
+      "null_count": 0,
+      "distinct_count": 5,
+      "primary_key": false,
+      "min_length": 4,
+      "max_length": 7,
+      "pattern_matches": {}
+    },
+    {
+      "table": "vehicles",
+      "name": "year",
+      "declared_type": "integer",
+      "row_count": 5,
+      "null_count": 0,
+      "distinct_count": 4,
+      "primary_key": false,
+      "min_length": 4,
+      "max_length": 4,
+      "pattern_matches": {}
+    },
+    {
+      "table": "vehicles",
+      "name": "color",
+      "declared_type": "text",
+      "row_count": 5,
+      "null_count": 0,
+      "distinct_count": 5,
+      "primary_key": false,
+      "min_length": 4,
+      "max_length": 6,
+      "pattern_matches": {}
+    },
+    {
+      "table": "vehicles",
+      "name": "price",
+      "declared_type": "double precision",
+      "row_count": 5,
+      "null_count": 0,
+      "distinct_count": 5,
+      "primary_key": false,
+      "min_length": 5,
+      "max_length": 5,
+      "pattern_matches": {}
+    },
+    {
+      "table": "vehicles",
+      "name": "is_electric",
+      "declared_type": "integer",
+      "row_count": 5,
+      "null_count": 0,
+      "distinct_count": 2,
+      "primary_key": false,
+      "min_length": 1,
+      "max_length": 1,
+      "pattern_matches": {}
+    }
+  ],
+  "inclusion_dependencies": [
+    {
+      "lhs": "insurance.vehicle_id",
+      "rhs": "insurance.customer_id",
+      "coverage": 1.0,
+      "rhs_unique": true
+    },
+    {
+      "lhs": "insurance.vehicle_id",
+      "rhs": "maintenance.maintenance_id",
+      "coverage": 1.0,
+      "rhs_unique": true
+    },
+    {
+      "lhs": "insurance.vehicle_id",
+      "rhs": "customers.customer_id",
+      "coverage": 1.0,
+      "rhs_unique": true
+    },
+    {
+      "lhs": "insurance.customer_id",
+      "rhs": "insurance.vehicle_id",
+      "coverage": 1.0,
+      "rhs_unique": true
+    },
+    {
+      "lhs": "insurance.customer_id",
+      "rhs": "maintenance.maintenance_id",
+      "coverage": 1.0,
+      "rhs_unique": true
+    },
+    {
+      "lhs": "insurance.customer_id",
+      "rhs": "customers.customer_id",
+      "coverage": 1.0,
+      "rhs_unique": true
+    },
+    {
+      "lhs": "maintenance.vin",
+      "rhs": "vehicles.vin",
+      "coverage": 1.0,
+      "rhs_unique": true
+    },
+    {
+      "lhs": "maintenance.dealer_id",
+      "rhs": "insurance.policy_id",
+      "coverage": 1.0,
+      "rhs_unique": true
+    },
+    {
+      "lhs": "maintenance.dealer_id",
+      "rhs": "dealerships.dealer_id",
+      "coverage": 1.0,
+      "rhs_unique": true
+    },
+    {
+      "lhs": "dealerships.city",
+      "rhs": "customers.city",
+      "coverage": 0.6667,
+      "rhs_unique": true
+    },
+    {
+      "lhs": "dealerships.country",
+      "rhs": "customers.country",
+      "coverage": 0.6667,
+      "rhs_unique": true
+    },
+    {
+      "lhs": "sales.customer_id",
+      "rhs": "customers.customer_id",
+      "coverage": 1.0,
+      "rhs_unique": true
+    },
+    {
+      "lhs": "sales.dealer_id",
+      "rhs": "dealerships.dealer_id",
+      "coverage": 1.0,
+      "rhs_unique": true
+    },
+    {
+      "lhs": "sales.vin",
+      "rhs": "vehicles.vin",
+      "coverage": 1.0,
+      "rhs_unique": true
+    },
+    {
+      "lhs": "vehicles.is_electric",
+      "rhs": "customers.customer_id",
+      "coverage": 0.5,
+      "rhs_unique": true
+    }
+  ],
+  "table_fingerprints": [
+    {
+      "table": "insurance",
+      "row_count": 5,
+      "column_count": 7,
+      "primary_keys": [
+        "policy_id"
+      ],
+      "density": 1.0
+    },
+    {
+      "table": "maintenance",
+      "row_count": 6,
+      "column_count": 6,
+      "primary_keys": [
+        "maintenance_id"
+      ],
+      "density": 1.0
+    },
+    {
+      "table": "customers",
+      "row_count": 5,
+      "column_count": 7,
+      "primary_keys": [
+        "customer_id"
+      ],
+      "density": 1.0
+    },
+    {
+      "table": "dealerships",
+      "row_count": 3,
+      "column_count": 6,
+      "primary_keys": [
+        "dealer_id"
+      ],
+      "density": 1.0
+    },
+    {
+      "table": "sales",
+      "row_count": 6,
+      "column_count": 6,
+      "primary_keys": [
+        "sale_id"
+      ],
+      "density": 1.0
+    },
+    {
+      "table": "vehicles",
+      "row_count": 5,
+      "column_count": 7,
+      "primary_keys": [],
+      "density": 1.0
+    }
+  ]
+}

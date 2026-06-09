@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.python-version
+
+# Environments / secrets
+.env
+.env.*
+*.local
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Tooling caches
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# CRITICAL: never commit client data or anything derived from raw data.
+# Only privacy-safe fingerprints/aggregates and the evidence ledger belong in git.
+data/
+*.csv
+*.parquet
+*.db
+*.sqlite
+fingerprints/raw/
